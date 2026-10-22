@@ -24,5 +24,6 @@ public class Employe {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_agence")
+    @ToString.Exclude
     private Agence agence;
 }

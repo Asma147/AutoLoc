@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/maintenance/updateMaintenance/{{maintenanceId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "description": "Vidange et freins",
+      "dateDebut": "2026-11-02",
+      "dateFin": "2026-11-03",
+      "cout": 200.0,
+      "vehicule": {
+        "idVehicule": "{{vehiculeId}}"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 4000

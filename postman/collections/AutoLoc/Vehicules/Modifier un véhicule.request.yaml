@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/vehicule/updateVehicule/{{vehiculeId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "marque": "Renault",
+      "modele": "Clio 5",
+      "immatriculation": "123 TUN 4567",
+      "prixJour": 85.0,
+      "agence": {
+        "idAgence": "{{agenceId}}"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 4000

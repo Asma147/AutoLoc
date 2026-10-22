@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/equipement/updateEquipement/{{equipementId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "libelle": "GPS Premium",
+      "quantite": 8
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 4000

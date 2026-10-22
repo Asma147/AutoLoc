@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/vehicule/addVehicule"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "marque": "Renault",
+      "modele": "Clio",
+      "immatriculation": "123 TUN 4567",
+      "prixJour": 80.0,
+      "agence": {
+        "idAgence": "{{agenceId}}"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("vehiculeId", pm.response.json().idVehicule);
+    language: text/javascript
+order: 2000

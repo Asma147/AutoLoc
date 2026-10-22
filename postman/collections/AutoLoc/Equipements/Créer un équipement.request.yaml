@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/equipement/addEquipement"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "libelle": "GPS",
+      "quantite": 5
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("equipementId", pm.response.json().idEquipement);
+    language: text/javascript
+order: 2000

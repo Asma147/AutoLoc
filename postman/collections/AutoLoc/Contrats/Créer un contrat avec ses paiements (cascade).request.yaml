@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{baseUrl}}/api/contrat/addContrat"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dateSignature": "2026-11-02",
+      "montantTotal": 480.0,
+      "valide": true,
+      "paiements": [
+        {
+          "montant": 150.0,
+          "datePaiement": "2026-11-02",
+          "modePaiement": "CARTE"
+        },
+        {
+          "montant": 330.0,
+          "datePaiement": "2026-11-06",
+          "modePaiement": "VIREMENT"
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("contratId", pm.response.json().idContrat);
+      try { pm.environment.set("paiementId", pm.response.json().paiements[0].idPaiement); } catch (e) {}
+    language: text/javascript
+order: 2000

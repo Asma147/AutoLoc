@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/maintenance/addMaintenance"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "description": "Vidange",
+      "dateDebut": "2026-11-02",
+      "dateFin": "2026-11-03",
+      "cout": 120.0,
+      "vehicule": {
+        "idVehicule": "{{vehiculeId}}"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("maintenanceId", pm.response.json().idMaintenance);
+    language: text/javascript
+order: 2000
