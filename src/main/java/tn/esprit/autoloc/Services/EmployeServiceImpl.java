@@ -2,8 +2,11 @@ package tn.esprit.autoloc.Services;
 
 import java.util.HashSet;
 import java.util.Set;
+import tn.esprit.autoloc.Repository.IAgenceRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.Entities.Agence;
 import tn.esprit.autoloc.Entities.Employe;
 import tn.esprit.autoloc.Repository.IEmployeRepository;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
@@ -13,7 +16,7 @@ import tn.esprit.autoloc.exception.ResourceNotFoundException;
 public class EmployeServiceImpl implements IEmploye {
 
     private final IEmployeRepository employeRepo;
-
+    private final IAgenceRepository agenceRepo;
     @Override
     public Employe addEmploye(Employe employe) {
         if (employe.getIdEmploye() != null) {
@@ -63,5 +66,26 @@ public class EmployeServiceImpl implements IEmploye {
         if (employe.getPrenom() == null || employe.getPrenom().isBlank()) {
             throw new IllegalArgumentException("Le prénom de l'employé est obligatoire");
         }
+    }
+    @Override
+    @Transactional
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe e = retrieveById(idEmploye);
+        e.setAgence(null);
+        return employeRepo.save(e);
+    }
+
+    @Transactional
+    @Override
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+        Employe e = retrieveById(idEmploye);
+        Agence a = agenceRepo.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
+        if (e.getAgence() != null) {
+            throw new IllegalArgumentException(
+                    "L'employé est déjà affecté à une agence : désaffectez-le d'abord");
+        }
+        e.setAgence(a);
+        return employeRepo.save(e);
     }
 }

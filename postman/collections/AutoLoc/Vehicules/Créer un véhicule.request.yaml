@@ -5,16 +5,7 @@ headers:
   Content-Type: application/json
 body:
   type: json
-  content: |-
-    {
-      "marque": "Renault",
-      "modele": "Clio",
-      "immatriculation": "123 TUN 4567",
-      "prixJour": 80.0,
-      "agence": {
-        "idAgence": "{{agenceId}}"
-      }
-    }
+  content: '{"immatriculation":"201 TUN 5678","marque":"Peugeot","modele":"208","tarifJournalier":90.00,"categorie":"CITADINE","statut":"DISPONIBLE"}'
 scripts:
   - type: afterResponse
     code: |-

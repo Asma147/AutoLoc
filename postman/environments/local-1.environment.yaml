@@ -4,3 +4,11 @@ values:
     value: 'http://localhost:8080'
   - key: clientId
     value: ''
+  - key: agenceId
+    value: ''
+  - key: employeId
+    value: ''
+  - key: vehiculeId
+    value: ''
+  - key: equipementId
+    value: ''
